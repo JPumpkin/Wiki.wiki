@@ -80,3 +80,40 @@
 
 * test
     * test
+
+# 5. STL
+* Container, Iterator, Algorithm
+* Container
+    * 멤버함수 이름이 동일
+        * push_front(), front(), pop_front()
+        * insert(), erase()
+        * push_back(), back(), pop_back()
+    * array, vector
+    * list, forward_list
+    * deque
+    * set, map
+    * unordered_set, unordered_map
+    * stack, queue, priority_queue
+* Iterator
+```cpp
+    vector<int> v;
+
+    for (int i=0; i<v.size(); i++) {
+        cout << v[i] << endl;         // 연속된 메모리를 사용하는 컨테이너만 가능
+    }
+
+    vector<int>::iterator p1 = v.begin();
+    auto p1 = v.begin();
+    auto p2 = v.end(); // 컨테이너의 마지막 그 다음을 가리킨다. (past the end) 끝에 도달했는지 확인하는 용도.
+    while (p1 != p2) {
+        cout << *p1 << endl;
+        p1++
+    }
+    auto p3 = begin(v); // 이렇게 하면 STL 컨테이너뿐만 아니라 배열에도 적용 가능해진다. (C++11)
+
+    for (auto& n : v) {   // for (auto i : v) 로 하면 복사가 발생하므로 비효율적
+        cout << n << endl;
+    }
+```    
+
+
