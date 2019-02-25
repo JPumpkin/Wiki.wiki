@@ -116,5 +116,10 @@
         cout << n << endl;
     }
 ```    
+* Algorithm
+    * find, find_if, sort
+    * accumulate, fill
+    * remove (remove는 실제 삭제가 아님. 멤버함수 erase와 비교!!)
+
 
 
