@@ -104,7 +104,8 @@
 
     vector<int>::iterator p1 = v.begin();
     auto p1 = v.begin();
-    auto p2 = v.end(); // 컨테이너의 마지막 그 다음을 가리킨다. (past the end) 끝에 도달했는지 확인하는 용도.
+    auto p2 = v.end(); // 컨테이너의 마지막 그 다음을 가리킨다. 
+                       //(past the end) 끝에 도달했는지 확인하는 용도.
     while (p1 != p2) {
         cout << *p1 << endl;
         p1++
