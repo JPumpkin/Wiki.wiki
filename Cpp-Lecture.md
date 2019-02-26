@@ -122,4 +122,24 @@
     * remove (remove는 실제 삭제가 아님. 멤버함수 erase와 비교!!)
 
 
+# 4. Operator Overloading
+
+# 5. STL
+
+
+# 6. Exception
+* try-catch
+* std::exception
+* noexcept
+* Google C++ style guide에서는 exception을 사용하지 말라고 함.
+
+# 7. Stream
+* std::cin
+    * cin.fail(), cin.clear(), cin.ignore()
+    * std::cin >> s : 단어 입력 ("aaa bbb" -> "aaa")
+    * std::getline(std::cin, s) : 문장입력
+
+
+
+
 
