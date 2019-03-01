@@ -100,6 +100,16 @@
     * a + b에서
         * a의 타입이 user type이면(p + 1) : 멤버 함수, 일반 함수 모두 구현 가능
         * a의 타입이 user type이 아니면(1 + p) : 일반 함수로만 구현 가능
+* 호출 방법
+```cpp
+   Point p3 = p1 + p2;  // 컴파일러가 알아서 호출
+   operator+(p1, p2);   // 사용자가 직접 호출
+   p1.operator+(p2);    // 사용자가 직접 호출
+```
+* 주의사항
+    * 인자가 모두 primitive이면 오버로딩 할 수 없음.
+    * 오버로딩 불가 연산자:  .* :: ?: sizeof typeid static_cast dynamic_cast reinterpret_cast const_cast .(c++ 20부터 가능)
+    * 멤버함수로만 오버로딩 : =, (), [], ->
 
 # 5. STL
 * Container, Iterator, Algorithm
