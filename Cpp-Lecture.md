@@ -110,6 +110,10 @@
     * 인자가 모두 primitive이면 오버로딩 할 수 없음.
     * 오버로딩 불가 연산자:  .* :: ?: sizeof typeid static_cast dynamic_cast reinterpret_cast const_cast .(c++ 20부터 가능)
     * 멤버함수로만 오버로딩 : =, (), [], ->
+    * 새로운 연산자 X, 인자 개수 변경 X, 연산자 우선순위 변경 X, 디폴트 파라메터 X
+    * 재정의에서 중요 연산자 : <<, ++, [], (), ->, =
+
+* cout, ostream
 
 # 5. STL
 * Container, Iterator, Algorithm
