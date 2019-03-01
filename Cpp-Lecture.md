@@ -78,8 +78,28 @@
 
 # 4. Operator Overloading
 
-* test
-    * test
+* "a+b"를 컴파일러가 해석하는 방법
+    * 모두 primitive인 경우 일반적인 덧셈
+    * 둘 중 하나라도 사용자 정의 타입인 경우
+        * operator+ 함수를 검색(1. 멤버 함수, 2. 일반 함수)
+* Operator Overloading 구현 방법
+    * 일반 함수
+    ```cpp
+       // 일반 함수인 경우 friend로 만드는 경우가 많음. private 멤버 접근.
+       Point operator+(const Point& p1, const Point& p2) {
+           .....
+       }
+    ```
+    * 멤버 함수
+    ```cpp
+       Point operator+(const Point& p) {
+           .....
+       }
+    ```
+    * 동시에 제공되면 멤버 함수가 호출됨.
+    * a + b에서
+        * a의 타입이 user type이면(p + 1) : 멤버 함수, 일반 함수 모두 구현 가능
+        * a의 타입이 user type이 아니면(1 + p) : 일반 함수로만 구현 가능
 
 # 5. STL
 * Container, Iterator, Algorithm
@@ -120,12 +140,6 @@
     * find, find_if, sort
     * accumulate, fill
     * remove (remove는 실제 삭제가 아님. 멤버함수 erase와 비교!!)
-
-
-# 4. Operator Overloading
-
-# 5. STL
-
 
 # 6. Exception
 * try-catch
