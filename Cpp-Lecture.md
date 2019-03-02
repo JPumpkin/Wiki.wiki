@@ -87,7 +87,10 @@
     ```cpp
        // 일반 함수인 경우 friend로 만드는 경우가 많음. private 멤버 접근.
        Point operator+(const Point& p1, const Point& p2) {
-           .....
+           Point temp;
+           temp.x = p1.x + p2.x;
+           temp.y = p1.y + p2.y;
+           return temp;
        }
     ```
     * 멤버 함수
@@ -114,6 +117,40 @@
     * 재정의에서 중요 연산자 : <<, ++, [], (), ->, =
 
 * cout, ostream
+    * << overloading
+    ```cpp
+       ostream& operator<<(int n) { ... }    // 자신의 참조를 리턴(값을 리턴하면 복사본이 만들어짐)
+       ostream& operator<<(double d) { ... } // 자신의 참조를 리턴(값을 리턴하면 복사본이 만들어짐)
+    ```
+    * 1998년 표준화 이전: ostream, 1998년 표준화 이후 : basic_ostream<> 탬플릿 클래스
+    ```cpp
+       typedef basic_ostream<char> ostream;
+       typedef basic_ostream<wchar_t> wostream;
+       ostream cout;
+       wostream wcout;
+    ```
+    * 사용자 정의 타입이면 일반 함수로 연산자 오버로딩
+    ```cpp
+       ostream& operator<<(ostream& os, const Point& pt) { // ostream에 const를 붙이면 operator 함수 호출 불가
+           .........          // 필요시 friend로 선언
+           return os;
+       }
+    ```
+    * ostream & endl
+    ```cpp
+       ostream& endl(ostream& os) {
+           os.put('\n');
+           os.flush();
+           return os;
+       }
+       
+       // endl은 함수, cout << endl;이 가능한 것은 아래와 같이 overloading되어 있기때문
+       // function pointer를 넘겨받아 처리할 수 있도록 overloading
+       ostream& operator<<( ostream& (*f)(ostream&) ) {
+           f(*this);
+           return *this;
+       }
+    ```
 
 # 5. STL
 * Container, Iterator, Algorithm
