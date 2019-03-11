@@ -194,8 +194,101 @@
 
 # 6. Exception
 * try-catch
+```cpp
+#include <iostream>
+
+int readFile() {
+    FILE* f = fopen("a.txt", "rt");    
+    if ( f == 0 )
+        throw "FileNotFound";
+        
+    //....    
+    fclose(f);
+    return 0;
+}
+
+int main() {
+    try {
+        int ret = readFile();
+        //....
+    } catch (const char* s) {
+        std::cout << s << std::endl;
+        //exit(0)
+    } catch (int n) {
+
+    } catch ( ... ) {
+        // ...은 모든 예외를 잡을 수 있으므로, 반드시 맨 마지막 부분에 놓여야한다.
+    }
+
+    std::cout << "main" << std::endl;
+}    
+```
 * std::exception
-* noexcept
+```cpp
+#include <iostream>
+
+class FileNotFound : public std::exception {
+public:
+    virtual const char* what() const noexcept {
+        // g++은 반드시 noexcept를 붙여야 컴파일 에러 발생하지 않음
+        return "File Not Found";
+    }
+};
+
+void foo() {
+    throw FileNotFound();
+}
+
+int main() {
+    try {
+        foo();
+//    } catch (FileNotFound e) {
+//        // 이렇게 받을 수도 있고
+//        std::cout << e.what() << std::endl;
+//    }
+    } catch (std::exception& e) {
+        // 상속 관계이므로 std::exception으로 받을 수 있음.
+        // 실제 exception 객체의 what으로 정상 작동하려면 참조로 받아야한다.
+        // exception을 catch할 때는 반드시 참조로 받는다.
+        std::cout << e.what() << std::endl;
+    }
+}
+```
+* noexcept : 컴파일러 최적화를 위해서 사용
+```cpp
+// old c++ 
+//void foo() throw()
+//void foo() 
+//void foo() throw(int)
+
+// c++ 11
+//void foo()                     // 예외가 있다.
+//void foo() noexcept(false)  // 예외가 있다.
+//void foo() noexcept(true ) // 예외가 없다.
+void foo() noexcept         // 예외가 없다.
+{
+}
+
+int main() {
+    try {
+        foo();
+    } catch (...) {
+        
+    }
+}
+
+/////////////////////////////////////////////////
+#include <iostream>
+
+void foo() //noexcept
+{}
+
+int main() {
+    // 해당 함수에 noexcept 표기 여부에 따라 true/false 리턴
+    bool b = noexcept( foo() );   
+    std::cout << b << std::endl;
+}
+```
 * Google C++ style guide에서는 exception을 사용하지 말라고 함.
 
 # 7. Stream
