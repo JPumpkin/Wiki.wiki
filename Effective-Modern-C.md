@@ -14,7 +14,7 @@
 * 이식성 이슈를 피할 수 있음
     * 32/64bit OS로 인한 type size 차이를 피할 수 있음
     * 예: std::vector<int>::size_type - 32bit OS 32bit, 64bit OS 64bit
-* 의도치 않은 형식 불일치로 인한 비효율성 문제를 피할 수 있음
+* 의도치 않은 형식 불일치로 인한 비효율성(형식 변환 발생 등) 문제를 피할 수 있음
 * auto를 사용하면 리팩토링이 수월
 
 ## Item 6: Use the explicitly typed initializer idiom when auto deduces undesired types.
