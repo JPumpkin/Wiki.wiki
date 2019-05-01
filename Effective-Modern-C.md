@@ -13,12 +13,26 @@
 * auto는 반드시 초기화해야하므로 초기화되지 않는 경우가 없음
 * 이식성 이슈를 피할 수 있음
     * 32/64bit OS로 인한 type size 차이를 피할 수 있음
-    * 예: std::vector<int>::size_type - 32bit OS 32bit, 64bit OS 64bit
+    * ```cpp
+      std::vector<int>::size_type // 이식성 예 : 32bit OS 32bit, 64bit OS 64bit
+      ```
 * 의도치 않은 형식 불일치로 인한 비효율성(형식 변환 발생 등) 문제를 피할 수 있음
 * auto를 사용하면 리팩토링이 수월
 
 ## Item 6: Use the explicitly typed initializer idiom when auto deduces undesired types.
-
+* auto를 사용하는 경우, 원치않는 형식이 될 수 있다
+    * ```cpp
+      bool vs std::vector<bool>::reference
+      ```
+    * ```cpp
+      auto someVar = expression of "invisible" proxy class type; // 피해야함.
+      ```
+* explicitly typed initializer idiom : 위와 같은 경우 아래 예제와 같이 명시적으로 casting
+    * ```cpp
+      auto highPriority = static_cast<bool>(features(w)[5]);
+      auto sum = static_cast<Matrix>(m1 + m2 + m3 + m4);
+      auto ep = static_cast<float>(calcEpsilon()); // 의도적인 narrowing
+      ```
 
 ***
 # Chapter 3. Moving to Modern C++
