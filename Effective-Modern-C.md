@@ -22,7 +22,10 @@
 ## Item 6: Use the explicitly typed initializer idiom when auto deduces undesired types.
 * auto를 사용하는 경우, 원치않는 형식이 될 수 있다
     * ```cpp
-      bool vs std::vector<bool>::reference
+      std::vector<bool> features(const Widget& w);
+      bool highPriority = features(w)[5];
+      auto highPriority = features(w)[5]; // return std::vector<bool>::reference of temporary std::vector<bool> object
+      // bool vs auto(std::vector<bool>::reference)
       ```
     * ```cpp
       auto someVar = expression of "invisible" proxy class type; // 피해야함.
