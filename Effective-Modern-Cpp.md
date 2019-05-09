@@ -40,7 +40,14 @@
 ***
 # Chapter 3. Moving to Modern C++
 ## Item 7: Distinguish between () and {} when creating objects.
-
+* Uniform initialization : { }
+    * narrowing conversion을 방지
+    * ```cpp
+      std::vector<bool> features(const Widget& w);
+      bool highPriority = features(w)[5];
+      auto highPriority = features(w)[5]; // return std::vector<bool>::reference of temporary std::vector<bool> object
+      // bool vs auto(std::vector<bool>::reference)
+      ```
 ## Item 8: Prefer nullptr to 0 and NULL.
 
 ## Item 9: Prefer alias declarations to typedefs.
